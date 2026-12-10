@@ -1835,13 +1835,15 @@ header, .right { animation: fade .45s ease both; }
 
 /* The preview owns the slack in the card, so a page with a lot to say fills it
    and one with nothing doesn't stretch to pretend otherwise. */
-.triage-preview {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+/* The preview's image and description sit straight in the card's column
+   rather than in a box of their own. A box could shrink below what it held
+   (the image stops at 80px and the description doesn't give), and the
+   overflow then painted over the "stashed" line under it. As card items they
+   stack: the image gives first, then the card scrolls. */
+.triage-preview { display: contents; }
+/* The preview used to fill the card's spare height; this keeps the stashed
+   line and edit buttons at the bottom of a tall card the same way. */
+.triage-meta { margin-top: auto; }
 /* The image is what gives when the card runs short — it's usually a site's
    generic banner, while the description is the page actually telling you what
    it is. Letting the text shrink instead clipped it mid-sentence, and a flex
